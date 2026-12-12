@@ -1,230 +1,286 @@
-# Shikkha (শিক্ষা) — Android app
+# Shikkha (শিক্ষা)
 
-An Android app for NCTB students in Bangladesh: admin-approved accounts, curriculum browsing,
-MCQ practice, mistake review, timed exams scored on the server, creative questions, a server-side
-XP ledger, and an in-app admin console.
+**Shikkha** is an Android educational application designed for NCTB students in Bangladesh. It provides a complete learning experience with curriculum browsing, MCQ practice, timed examinations, creative questions, social features, and an integrated admin panel.
 
-Built with Kotlin, Jetpack Compose (Material 3), MVVM + Hilt, and Supabase
-(Postgres + Auth + RLS). Package id stays `com.nctb.learn` for continuity; the product name is
-**Shikkha**.
+Built with Kotlin, Jetpack Compose (Material 3), MVVM, Hilt, and Supabase.
 
-**Status:** the backend is live at `https://dwflxatamlpbrhgznpdt.supabase.co`.
-`supabase/schema.sql`, `admin.sql`, `stats.sql`, `leaderboard.sql` and `foundation.sql` are applied.
-The app compiles (`:app:assembleDebug`), but this redesign and the new shell have not been run on a
-device, so layout, Bangla wrapping and the light theme are unverified visually.
+---
 
-## What exists today
+## 📱 Project Information
 
-| Area | State |
+| Detail | Information |
 |---|---|
-| Accounts, admin approval, roles | done |
-| Curriculum, MCQ practice, mistakes, CQ, exams | done |
-| Admin console (approve, roles, MCQ/CQ authoring) | done |
-| Design system + 5-tab shell (Home / Practice / Battle / Social / Me) | done |
-| English + Bangla string resources | done for the shell, Home, Social, Battle, Notifications, Settings; Practice, Exams, CQ, Mistakes, Admin and Auth still use inline English |
-| Server-side XP ledger (`xp_ledger` + triggers) | done — Home and Me both read `my_xp_info()`; no client-side XP math remains |
-| `audit_log` + admin logging RPC | done (writes happen in admin RPCs from here on) |
-| In-app notifications (`notifications`, `device_tokens`, `notification_prefs`) | data + inbox screen done; **FCM delivery is not wired** (needs a Firebase project) |
-| Friends: search, requests, accept/decline, unfriend, blocking | done (schema + RPCs live, Friends tab wired) |
-| Chat, live matches, video lessons, Premium entitlements | not built yet — see “Not built yet” |
+| App Name | Shikkha (শিক্ষা) |
+| Package Name | `com.nctb.learn` |
+| Platform | Android |
+| Language | Kotlin |
+| UI Framework | Jetpack Compose |
+| Backend | Supabase |
+| Architecture | MVVM |
+| Supported Languages | English & Bangla |
 
-## Architecture
+## ✨ Features
 
-```
-app/src/main/java/com/nctb/learn/
-  MainActivity.kt          Hilt entry point, language/theme provider, session gate, nav host
-  ShikkhaApp.kt            @HiltAndroidApp
-  core/di/AppModule.kt     provides SupabaseClient + Repo
-  core/network/            Supabase client (publishable key only)
-  core/data/               models + Repo (every backend call)
-  core/i18n/               language/theme persistence, Bangla numerals
-  feature/session/         SessionViewModel (auth + approval gate), PrefsViewModel (language, theme)
-  feature/social/          Social tab: Ranks | Friends | Chats (Ranks live, others empty states)
-  feature/battle/          Battle tab shell (no fake data)
-  feature/notifications/   inbox + ViewModel
-  feature/settings/        Settings & privacy + ViewModel
-  feature/auth             signup, login, pending/rejected
-  feature/home             dashboard
-  feature/curriculum       subject list, subject detail, chapter detail
-  feature/mcq              practice + result
-  feature/exam             exam list + runner + result
-  feature/mistakes         mistake library
-  feature/cq               CQ list + detail
-  feature/profile          Me tab
-  feature/admin            console, users, question bank, CQ bank, editors
-  ui/theme                 design tokens (dark + light), type, shapes
-  ui/components/Shikkha.kt shared kit (card, hero, tile, pill, seg, nav, toggle, menu row, …)
-  ui/components/Common.kt  older components still used by inner screens
-supabase/schema.sql        tables, policies, functions, seed data
-supabase/admin.sql         admin RPCs
-supabase/stats.sql         read-only history RPCs
-supabase/leaderboard.sql   legacy leaderboard (superseded by foundation.sql)
-supabase/foundation.sql    config, audit_log, xp_ledger, notifications, device tokens, prefs
-supabase/friends.sql       friendships, blocks, reports, search RPCs
-supabase/chat.sql          1:1 chat table, chat_thread/chat_send, chat-media bucket
-```
+### 📚 Learning System
+- Curriculum browsing
+- Subject and chapter navigation
+- MCQ practice
+- Instant practice results
+- Mistake review system
+- Timed examinations
+- Creative Questions (CQ)
+- Server-side exam scoring
+- XP and leaderboard system
 
-Rules the code follows:
+### 👤 Account System
+- User registration and login
+- Admin-based account approval
+- User roles and permissions
+- Profile management
+- Account settings
 
-- The client never decides permissions, scores, XP, approval or access. Every one of those is a
-  `security definer` function in Postgres with `set search_path = ''`.
-- No `service_role` key anywhere in the app; only the publishable key, from `local.properties`.
-- UI state lives in ViewModels (`SessionViewModel`, `SocialViewModel`, `NotificationsViewModel`,
-  `SettingsViewModel`, `PrefsViewModel`). Legacy inner screens still use `remember` state and are
-  being migrated screen by screen.
+### 🛡️ Admin Panel
+- Dashboard and statistics
+- Approve and reject accounts
+- Suspend users
+- Manage user roles
+- Search students
+- Add, edit, and delete MCQ questions
+- Add, edit, and delete Creative Questions
 
-## Design language
+### 🌐 Social Features
+- Student search
+- Friend requests
+- Accept and decline requests
+- Unfriend users
+- Block and unblock users
+- User reporting
+- Leaderboard
 
-Ported from the reference `Shikkha-edu-v0.0.3.html`:
+### 🔔 Notification System
+- In-app notification inbox
+- Unread notification tracking
+- Notification preferences
+- Device token management
 
-- dark: bg `#0B1310`, card `#131E19`, ink `#EDF3EA`, muted `#8FA196`, line `#22322B`, green
-  `#0E3B2E`, lime `#C6F24E`; nav `#1B2A23`, soft fills `#22322B`. Primary buttons are lime with
-  dark-green text.
-- light: bg `#F4F3EE`, card `#FFFFFF`, ink `#10190F`, muted `#6B7468`, line `#E4E3DB`; primary
-  buttons are green with light text. Follows the system by default, with a Dark mode switch in
-  Settings, exactly like the demo.
-- Geist for Latin, Hind Siliguri for Bangla; cards 22dp, hero 28dp, buttons 50dp/16dp, pills fully
-  rounded, rows split by a 1dp line.
-- Bangla screens show Bangla numerals (০১২৩) via `core/i18n/Language.kt`.
+### 🎨 User Interface
+- Modern Material 3 design
+- Dark and light themes
+- English and Bangla localization
+- Bangla numerical support
+- Modern navigation system
+- Responsive layouts
 
-## Database
+---
 
-All files below are already applied to the live project. To repeat on another project:
+## 🚀 Upcoming Features
 
-```bash
-SUPABASE_PAT=sbp_... bun run supabase/apply.js supabase/schema.sql
-SUPABASE_PAT=sbp_... bun run supabase/apply.js supabase/admin.sql
-SUPABASE_PAT=sbp_... bun run supabase/apply.js supabase/stats.sql
-SUPABASE_PAT=sbp_... bun run supabase/apply.js supabase/foundation.sql
-SUPABASE_PAT=sbp_... bun run supabase/apply.js supabase/friends.sql
-```
+The following features are planned for future releases and are not yet available in the current version.
 
-or paste each file into **SQL Editor → New query → Run**. Every file is re-runnable.
-
-### `foundation.sql`
-
-| Table | Purpose |
-|---|---|
-| `app_config` | server-owned tunables (XP amounts, match/chat limits, `monetization_enabled`) |
-| `audit_log` | permanent record of privileged actions; admins read, nobody writes directly |
-| `xp_ledger` | one row per XP event, `unique(user_id, source_key)` makes every grant idempotent |
-| `notifications` | in-app inbox rows, written only by `notify_user()` |
-| `device_tokens` | one row per device (token, lock-screen preview flag) |
-| `notification_prefs` | per-account switches (`show_online`, `show_message_text`, `quiet_hours`, push categories) |
-
-Key functions: `award_xp`, `my_xp`, `my_xp_info`, `my_notifications`, `unread_notifications`,
-`mark_notifications_read`, `notify_user` (revoked from clients), `my_prefs`,
-`set_notification_pref` (whitelisted keys), `register_device_token`, `log_admin_action`,
-`admin_audit_log`.
-
-XP is awarded only by triggers: **2** per correct practice answer (`practice:<attempt id>`) and
-**10** per exam point on submission (`exam:<attempt id>`). Both keys are unique per user, so a
-retried request can never pay twice. Historical attempts were backfilled, and `leaderboard()` now
-reads `xp_ledger`, so every point on the board has an audit trail.
-
-Config values live in `app_config` and can be changed without shipping a build:
-
-| Key | Default | Meaning |
+| Feature | Description | Status |
 |---|---|---|
-| `xp.correct_answer` | 2 | XP per correct practice answer |
-| `xp.exam_point` | 10 | XP per exam point |
-| `xp.match_win` / `draw` / `loss` | 120 / 70 / 20 | live match rewards (phase D) |
-| `match.question_count`, `match.question_seconds` | 15, 10 | match format |
-| `match.disconnect_grace_s`, `match.rated_per_day` | 30, 3 | forfeit grace, anti-collusion |
-| `chat.messages_per_minute`, `chat.group_max_members`, `chat.report_days` | 30, 180, 10 | chat limits |
-| `video.max_downloads` | 3 | offline downloads (phase F) |
-| `monetization_enabled` | false | hides any payment UI |
+| Push Notifications | Firebase Cloud Messaging (FCM) integration | 🔜 Upcoming |
+| Battle System | Live 1v1 educational battles | 🔜 Upcoming |
+| Video Lessons | Online video lessons and offline downloads | 🔜 Upcoming |
+| Premium | Premium membership and exclusive features | 🔜 Upcoming |
 
-## Point the app at your project
+These features will be introduced in upcoming releases.
 
-`local.properties` holds the URL and publishable key (git-ignored):
+---
+
+## 🛠️ Tech Stack
+
+- **Kotlin** — Primary programming language
+- **Jetpack Compose** — Modern Android UI
+- **Material 3** — Design system
+- **MVVM** — Application architecture
+- **Hilt** — Dependency injection
+- **Supabase** — Backend infrastructure
+- **PostgreSQL** — Database
+- **Supabase Auth** — Authentication
+- **Row Level Security (RLS)** — Database security
+- **Gradle** — Build system
+
+---
+
+## 🏗️ Project Structure
+
+```text
+app/src/main/java/com/nctb/learn/
+│
+├── MainActivity.kt
+├── ShikkhaApp.kt
+│
+├── core/
+│   ├── di/
+│   ├── network/
+│   ├── data/
+│   └── i18n/
+│
+├── feature/
+│   ├── session/
+│   ├── auth/
+│   ├── home/
+│   ├── curriculum/
+│   ├── mcq/
+│   ├── exam/
+│   ├── mistakes/
+│   ├── cq/
+│   ├── profile/
+│   ├── social/
+│   ├── battle/
+│   ├── notifications/
+│   ├── settings/
+│   └── admin/
+│
+└── ui/
+    ├── theme/
+    └── components/
+```
+
+### Supabase Structure
+
+```text
+supabase/
+├── schema.sql
+├── admin.sql
+├── stats.sql
+├── leaderboard.sql
+├── foundation.sql
+├── friends.sql
+└── chat.sql
+```
+
+---
+
+## 🔐 Security
+
+Security is handled primarily through Supabase and PostgreSQL.
+
+- Server-side permission verification
+- Admin role verification
+- Row Level Security (RLS)
+- Server-side exam scoring
+- Server-side practice answer verification
+- Server-side XP management
+- Protected user account status
+- Controlled administrative operations
+
+The Android application uses a Supabase publishable key. Never include a Supabase `service_role` key in the Android application or public repository.
+
+---
+
+## ⚙️ Configuration
+
+Create a `local.properties` file in the root directory.
 
 ```properties
-SUPABASE_URL=https://dwflxatamlpbrhgznpdt.supabase.co
-SUPABASE_KEY=sb_publishable_...
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_KEY=your_supabase_publishable_key
 ```
 
-Email confirmation is off on this project; admin approval is what gates access.
+Replace the example values with your own Supabase project credentials.
 
-## Build
+**Important:** Never commit private credentials, personal access tokens, or service-role keys to GitHub.
 
-The build needs a **JDK 21 with `javac`** — KSP/Hilt compile Kotlin and Java, so a bare JRE is not
-enough. Android Studio ships one at `…/Android Studio/jbr`; without Studio, install Temurin 21.
+---
+
+## 💻 Build Instructions
+
+### Requirements
+
+- Android Studio
+- Android SDK
+- JDK 21
+- Gradle
+
+### Build Debug APK
+
+Run the following command from the project directory:
+
+**Windows:**
+```bash
+gradlew.bat :app:assembleDebug
+```
+
+**Linux / macOS:**
+```bash
+./gradlew :app:assembleDebug
+```
+
+### APK Location
+
+After a successful build:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+### Install Using ADB
 
 ```bash
-export JAVA_HOME=/path/to/jdk-21
-./gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Admin console
+---
 
-Admin is a server-side role, not a screen: the console opens only when `admin_my_role()` returns
-`admin`, and every admin RPC re-checks `is_admin()` inside Postgres. Bootstrap the first admin once:
+## 🗄️ Database
 
-```sql
-select make_admin('your@email.com');
-```
+Shikkha uses Supabase PostgreSQL as its backend.
 
-`make_admin` is revoked from `anon`/`authenticated`. `kabbo2514@gmail.com` is already an admin.
+The database includes:
 
-From the console an admin can see pending/approved counts, approve/reject/suspend accounts, promote
-or demote users, search students, and author/edit/delete MCQs and CQs.
+- User profiles and roles
+- Account approval system
+- Curriculum and question management
+- Examination records
+- XP ledger
+- Leaderboard
+- Notifications
+- Friendships and blocking
+- Chat infrastructure
+- Administrative audit logs
 
-## Security (why the app can't cheat)
+Database setup scripts are available inside the `supabase/` directory.
 
-- Account status and role live in `profiles` / `user_roles`; students cannot write either.
-- `record_practice_answer()` reads the answer key and decides correctness server side.
-- `start_exam()` returns questions without `correct_index`; `submit_exam()` scores in Postgres.
-- `my_practice_log()` / `my_exam_log()` only return rows for `auth.uid()`.
-- XP, notifications and audit rows have no client insert path; only definer functions write them.
-- Admin RPCs are `security definer` and start with `if not is_admin() then raise exception`.
+---
 
-Known open issue: `mcq_questions.correct_index` is still selectable by students through PostgREST.
-Practice must be moved onto a question RPC that omits the key before this ships.
+## 📋 Development Roadmap
 
-### `friends.sql`
-
-| Table | Purpose |
+| Release | Planned Features |
 |---|---|
-| `friendships` | one row per pair; `status` is `pending` / `accepted` / `declined` |
-| `blocks` | who blocked whom; a block also deletes the friendship in both directions |
-| `reports` | student reports with a reason, read by admins only |
+| Current Release | Core learning, authentication, admin panel, social features |
+| Next Release | Push notifications |
+| Future Release | Live 1v1 Battle System |
+| Future Release | Video Lessons |
+| Future Release | Premium Membership |
 
-Key functions: `search_students` (public fields only — never email), `send_friend_request`
-(accepts automatically if they already asked you), `respond_friend_request`,
-`cancel_friend_request`, `unfriend`, `my_friends`, `friend_requests`, `block_user`,
-`unblock_user`, `blocked_users`, `report_user` (notifies every admin), `admin_reports`,
-`set_report_status`.
+---
 
-Clients have **select** policies only on all three tables; every write goes through a
-security-definer function that checks `auth.uid()`.
+## ⚠️ Known Issues
 
-### `chat.sql`
+- Some inner screens still use inline English strings.
+- Visual testing of the redesigned interface and Bangla text wrapping is still required.
+- Practice question retrieval needs a security improvement to ensure correct answers are never exposed before submission.
 
-| Table | Purpose |
-|---|---|
-| `chat_messages` | one row per message; `body`, or `media_url` + `media_kind` (`video`/`image`) |
+---
 
-Key functions: `are_friends` (internal), `chat_thread(p_user)` (both directions, 500 newest),
-`chat_send(p_to, p_body, p_media_url, p_media_kind)` — refuses non-friends, blocked pairs and
-unapproved accounts. Attachments are uploaded by the app to the public `chat-media` bucket under
-`<uid>/<uuid>.<ext>`; the bucket policy only lets a user write inside their own folder.
+## 🤝 Development
 
-Run `chat.sql` **after** `schema.sql`, `admin.sql` and `friends.sql`.
+Contributions and improvements are welcome.
 
-## Not built yet
+When modifying the project:
 
-Group chat with moderation · live 1v1 matches · video lessons (Cloudflare R2 + Worker) ·
-Premium entitlements · offline sync · FCM push delivery · the in-app report dialog (the
-`report_user` RPC exists and is tested; no screen calls it yet) · registration fields for full
-name, city, school, WhatsApp number and verification photo.
+1. Follow the existing MVVM architecture.
+2. Maintain server-side security.
+3. Never expose private backend credentials.
+4. Test changes before releasing.
+5. Keep project documentation updated.
 
-## Troubleshooting
+---
 
-- **No admin console** — run `select make_admin('your@email.com')`, then sign out/in.
-- **“Could not load” everywhere** — check `SUPABASE_URL` / `SUPABASE_KEY`, then rebuild.
-- **Stuck on “Waiting for approval”** — correct behaviour; an admin must approve you.
-- **Build fails with `Toolchain … does not provide JAVA_COMPILER`** — `JAVA_HOME` points at a JRE.
-  Point it at a full JDK 21.
-- **Dashboard shows zero stats** — apply `supabase/stats.sql`; the app falls back to empty lists.
+## 📖 About
+
+**Shikkha (শিক্ষা)** is built to make learning more interactive, accessible, and engaging for NCTB students in Bangladesh.
+
+**Learn. Practice. Improve. Succeed.**

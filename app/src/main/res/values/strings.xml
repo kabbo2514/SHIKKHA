@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shikkha</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_practice">Practice</string>
+    <string name="tab_battle">Battle</string>
+    <string name="tab_social">Social</string>
+    <string name="tab_me">Me</string>
+
+    <!-- Social -->
+    <string name="social_eyebrow">Social</string>
+    <string name="seg_ranks">Ranks</string>
+    <string name="seg_friends">Friends</string>
+    <string name="seg_chats">Chats</string>
+    <string name="friends_empty_title">No friends yet</string>
+    <string name="friends_empty_body">Search a classmate by username to send your first request. Friend requests arrive in the friends update.</string>
+    <string name="chats_empty_title">No chats yet</string>
+    <string name="chats_empty_body">Private and group chats appear here. One-to-one messages stay private unless someone reports the conversation.</string>
+    <string name="social_title">Friends &amp; ranks</string>
+    <string name="ranks_today">Today</string>
+    <string name="ranks_week">Week</string>
+    <string name="ranks_all">All time</string>
+    <string name="ranks_empty">No attempts recorded yet. Answer a few questions and the board fills up.</string>
+    <string name="ranks_loading">Loading ranks\u2026</string>
+    <string name="notif_unread">unread</string>
+    <string name="notif_open">Open</string>
+    <string name="settings_profile_note">Change your name, class and medium from your profile.</string>
+    <string name="social_privacy_note">One-to-one chats are private unless reported. Groups include an administrator for safety.</string>
+
+    <!-- Battle -->
+    <string name="battle_eyebrow">Live matches</string>
+    <string name="battle_won">Battles won</string>
+    <string name="battle_rating">Rating</string>
+    <string name="battle_recent">Recent battles</string>
+    <string name="battle_empty_title">No battles yet</string>
+    <string name="battle_empty_body">Live 1v1 matches are the next update: fifteen questions, ten seconds each, same questions for both players.</string>
+    <string name="battle_soon">Live matches arrive in the next update</string>
+
+    <!-- Me -->
+    <string name="me_notifications">Notifications</string>
+    <string name="me_exams">Exams</string>
+    <string name="me_mistakes">Mistakes</string>
+    <string name="me_revision">Revision queue</string>
+    <string name="me_videos">Video lessons</string>
+    <string name="me_premium">Premium</string>
+    <string name="me_admin">Admin panel</string>
+    <string name="me_settings">Settings &amp; privacy</string>
+    <string name="me_signout">Log out</string>
+
+    <!-- Notifications -->
+    <string name="notif_title">Notifications</string>
+    <string name="notif_empty_title">Nothing here yet</string>
+    <string name="notif_empty_body">Approval decisions, friend requests, messages and match results will appear here.</string>
+    <string name="notif_mark_all">Mark all read</string>
+    <string name="notif_everything_read">You are all caught up</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings &amp; privacy</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_note">Screens only. Questions follow your medium.</string>
+    <string name="settings_dark">Dark mode</string>
+    <string name="settings_online">Show when I\u2019m online</string>
+    <string name="settings_online_note">Friends can see your status</string>
+    <string name="settings_lock">Show message text on lock screen</string>
+    <string name="settings_lock_note">Off by default \u00b7 alerts say \u201cNew message\u201d</string>
+    <string name="settings_quiet">Quiet hours</string>
+    <string name="settings_quiet_note">Mute reminders 10 PM \u2013 7 AM</string>
+    <string name="settings_privacy">Privacy promise</string>
+    <string name="settings_privacy_body">An administrator is silently included in every group for safety moderation. One-to-one messages are private unless reported.</string>
+    <string name="settings_blocked">Blocked accounts</string>
+    <string name="settings_blocked_empty">You have not blocked anyone.</string>
+    <string name="settings_saved">Saved</string>
+    <string name="settings_save_failed">Could not save. Check your connection and try again.</string>
+
+    <!-- Premium -->
+    <string name="premium_title">Premium</string>
+    <string name="premium_off">Not active</string>
+    <string name="premium_off_note">An administrator can turn on video lessons for your class.</string>
+    <string name="premium_on">Active \u00b7 class videos unlocked</string>
+    <string name="premium_request">Request Premium</string>
+    <string name="premium_note">Premium covers video lessons for your own class. Everything else stays free.</string>
+
+    <!-- Home -->
+    <string name="home_xp_pill">%1$s XP</string>
+    <string name="home_student">Student</string>
+    <string name="home_badge">শিক্ষা · NCTB Class %1$d</string>
+    <string name="home_streak">%1$d day streak</string>
+    <string name="home_headline">Practice a little.\nEvery single day.</string>
+    <string name="home_progress">%1$d of %2$d questions done today</string>
+    <string name="home_load_failed">Could not load your dashboard</string>
+    <string name="home_quick_practice">Quick Practice</string>
+    <string name="home_quick_practice_sub">Mixed questions · 2 min</string>
+    <string name="home_revision">Revision</string>
+    <string name="home_revision_due">%1$d cards due</string>
+    <string name="home_revision_none">Nothing due</string>
+    <string name="home_model_test">Model Test</string>
+    <string name="home_model_test_sub">Timed · server scored</string>
+    <string name="home_question_bank">Question Bank</string>
+    <string name="home_question_bank_sub">%1$d subjects</string>
+    <string name="home_continue">Continue studying</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_no_subjects">Your subjects appear here once the question bank is seeded.</string>
+    <string name="home_chapters">%1$d chapters · %2$s</string>
+    <string name="home_pickup">Pick up where you stopped</string>
+    <string name="home_resume">Resume</string>
+    <string name="home_open_chapter">Open chapter</string>
+    <string name="home_creative">Creative questions</string>
+    <string name="home_admin">Admin panel</string>
+    <string name="home_admin_sub">Approve students · questions · CQ bank</string>
+    <string name="home_open">Open</string>
+    <string name="home_loading">Loading your subjects…</string>
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <string name="home_greeting_evening">Good evening</string>
+    <string name="home_ago_now">just now</string>
+    <string name="home_ago_min">%1$dm ago</string>
+    <string name="home_ago_hour">%1$dh ago</string>
+
+    <!-- Friends -->
+    <string name="friends_search_placeholder">Search by username or name</string>
+    <string name="friends_search_hint">Type at least 2 letters to find classmates.</string>
+    <string name="friends_searching">Searching…</string>
+    <string name="friends_search_empty">No students found.</string>
+    <string name="friends_add">Add</string>
+    <string name="friends_requested">Requested</string>
+    <string name="friends_accept">Accept</string>
+    <string name="friends_decline">Decline</string>
+    <string name="friends_cancel">Cancel</string>
+    <string name="friends_is_friend">Friends</string>
+    <string name="friends_requests">Friend requests</string>
+    <string name="friends_pending">Waiting for them</string>
+    <string name="friends_your_friends">Your friends</string>
+    <string name="friends_block">Block</string>
+    <string name="friends_blocked">Blocked</string>
+    <string name="friends_unblock">Unblock</string>
+    <string name="friends_class">Class %1$d</string>
+    <string name="friends_failed">Could not reach the server. Check your connection and try again.</string>
+    <string name="friends_notice_sent">Request sent</string>
+    <string name="friends_notice_accepted">You are now friends</string>
+    <string name="friends_notice_already_friends">You are already friends</string>
+    <string name="friends_notice_already_sent">Request already sent</string>
+
+    <!-- Common -->
+    <string name="common_loading">Loading\u2026</string>
+    <string name="common_retry">Retry</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_close">Close</string>
+    <string name="common_soon">Coming soon</string>
+
+    <!-- Chat -->
+    <string name="ranks_failed">Could not load ranks.</string>
+    <string name="chats_failed">Could not load your friends.</string>
+    <string name="friends_retry">Try again</string>
+    <string name="chats_pick">Pick a friend to message</string>
+    <string name="chat_open">Message</string>
+    <string name="chat_placeholder">Write a message…</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_attach_video">Attach video</string>
+    <string name="chat_uploading">Uploading…</string>
+    <string name="chat_refresh">Refresh</string>
+    <string name="chat_video">Video</string>
+    <string name="chat_photo">Photo</string>
+    <string name="chat_loading">Loading messages…</string>
+    <string name="chat_empty_body">No messages yet. Say hello.</string>
+    <string name="chat_failed">Could not load this chat: %1$s</string>
+    <string name="chat_video_too_big">That video is over 25 MB. Pick a shorter one.</string>
+    <string name="chat_video_unreadable">Could not read that video from your phone.</string>
+
+    <!-- Chat attachments and permissions -->
+    <string name="perm_allow">Allow</string>
+    <string name="perm_not_now">Not now</string>
+    <string name="perm_open_settings">Open Android settings</string>
+    <string name="chat_attach">Attach a photo or document</string>
+    <string name="chat_attach_title">Send an attachment</string>
+    <string name="chat_attach_photo">Photo</string>
+    <string name="chat_attach_photo_note">Pick one picture with the Android photo picker</string>
+    <string name="chat_attach_doc">Document</string>
+    <string name="chat_attach_doc_note">Pick one PDF or document</string>
+    <string name="chat_audio">Voice message</string>
+    <string name="chat_mic_title">Record voice messages</string>
+    <string name="chat_mic_body">Allow microphone access to record and send voice messages.</string>
+    <string name="chat_mic_denied_title">Microphone is off</string>
+    <string name="chat_mic_denied_body">Shikkha cannot record without the microphone. Turn it on in Android settings. Text chat still works.</string>
+    <string name="chat_mic_denied_soft">Microphone not allowed. You can still send text and files.</string>
+    <string name="chat_mic_missing">This phone has no microphone.</string>
+    <string name="chat_record_failed">Could not record. Check that no other app is using the microphone.</string>
+    <string name="chat_recording">Recording</string>
+    <string name="chat_stop">Send</string>
+    <string name="chat_cancel_recording">Cancel</string>
+    <string name="chat_file_too_big">That file is over 25 MB. Pick a smaller one.</string>
+    <string name="chat_file_unreadable">Could not read that file from your phone.</string>
+    <string name="chat_download">Download</string>
+    <string name="chat_today">Today, %1$s</string>
+    <string name="chat_sending">Sending…</string>
+
+    <!-- Privacy &amp; permissions -->
+    <string name="settings_perm_title">Privacy &amp; permissions</string>
+    <string name="settings_perm_note">Shikkha cannot change Android settings for you. These buttons open your phone settings.</string>
+    <string name="settings_perm_mic">Microphone</string>
+    <string name="settings_perm_mic_note">Used only while you record a voice message.</string>
+    <string name="settings_perm_notif">Notifications</string>
+    <string name="settings_perm_notif_note">New messages, exam reminders and announcements.</string>
+    <string name="settings_perm_photo">Profile picture access</string>
+    <string name="settings_perm_photo_note">Asked only when you pick a picture. Shikkha uses the Android photo picker.</string>
+    <string name="settings_perm_docs">Document access</string>
+    <string name="settings_perm_docs_note">Asked only when you pick a file. Shikkha uses the Android file picker.</string>
+    <string name="settings_perm_granted">Granted</string>
+    <string name="settings_perm_not_granted">Not granted</string>
+    <string name="settings_perm_enabled">Enabled</string>
+    <string name="settings_perm_disabled">Disabled</string>
+    <string name="settings_perm_when_needed">Asked when needed</string>
+    <string name="settings_perm_turn_on">Turn on</string>
+    <string name="settings_perm_open">Open settings</string>
+    <string name="notif_explain_title">Turn on notifications</string>
+    <string name="notif_explain_body">Allow notifications to get new messages, exam reminders and announcements. You can keep using Shikkha without them.</string>
+    <string name="notif_denied_title">Notifications are off</string>
+    <string name="notif_denied_body">You can turn notifications on in Android settings. Shikkha still works without them.</string>
+</resources>

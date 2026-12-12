@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">শিক্ষা</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">হোম</string>
+    <string name="tab_practice">অনুশীলন</string>
+    <string name="tab_battle">লড়াই</string>
+    <string name="tab_social">সমাজ</string>
+    <string name="tab_me">আমি</string>
+
+    <!-- Social -->
+    <string name="social_eyebrow">সমাজ</string>
+    <string name="seg_ranks">র‍্যাংক</string>
+    <string name="seg_friends">বন্ধু</string>
+    <string name="seg_chats">চ্যাট</string>
+    <string name="friends_empty_title">এখনো কোনো বন্ধু নেই</string>
+    <string name="friends_empty_body">ইউজারনেম দিয়ে সহপাঠীকে খুঁজে প্রথম অনুরোধ পাঠাও। বন্ধুর অনুরোধ বন্ধু আপডেটে আসবে।</string>
+    <string name="chats_empty_title">এখনো কোনো চ্যাট নেই</string>
+    <string name="chats_empty_body">ব্যক্তিগত ও গ্রুপ চ্যাট এখানে দেখা যাবে। কেউ অভিযোগ না করলে এক-এক চ্যাট গোপন থাকে।</string>
+    <string name="social_title">বন্ধু ও র‍্যাংক</string>
+    <string name="ranks_today">আজ</string>
+    <string name="ranks_week">সপ্তাহ</string>
+    <string name="ranks_all">সর্বকাল</string>
+    <string name="ranks_empty">এখনো কোনো উত্তর নেই। কয়েকটি প্রশ্নের উত্তর দিলেই তালিকা ভরে যাবে।</string>
+    <string name="ranks_loading">র‍্যাংক লোড হচ্ছে…</string>
+    <string name="notif_unread">অপঠিত</string>
+    <string name="notif_open">খোলো</string>
+    <string name="settings_profile_note">নাম, শ্রেণি ও মাধ্যম প্রোফাইল থেকে বদলাও।</string>
+    <string name="social_privacy_note">অভিযোগ না করলে এক-এক চ্যাট গোপন থাকে। নিরাপত্তার জন্য প্রতিটি গ্রুপে একজন অ্যাডমিন থাকেন।</string>
+
+    <!-- Battle -->
+    <string name="battle_eyebrow">লাইভ ম্যাচ</string>
+    <string name="battle_won">জয়</string>
+    <string name="battle_rating">রেটিং</string>
+    <string name="battle_recent">সাম্প্রতিক লড়াই</string>
+    <string name="battle_empty_title">এখনো কোনো লড়াই নেই</string>
+    <string name="battle_empty_body">লাইভ এক-এক ম্যাচ পরের আপডেটে আসছে: পনেরোটি প্রশ্ন, প্রতিটিতে দশ সেকেন্ড, দুইজনের জন্য একই প্রশ্ন।</string>
+    <string name="battle_soon">লাইভ ম্যাচ পরের আপডেটে আসছে</string>
+
+    <!-- Me -->
+    <string name="me_notifications">নোটিফিকেশন</string>
+    <string name="me_exams">পরীক্ষা</string>
+    <string name="me_mistakes">ভুল</string>
+    <string name="me_revision">রিভিশন তালিকা</string>
+    <string name="me_videos">ভিডিও পাঠ</string>
+    <string name="me_premium">প্রিমিয়াম</string>
+    <string name="me_admin">অ্যাডমিন প্যানেল</string>
+    <string name="me_settings">সেটিংস ও গোপনীয়তা</string>
+    <string name="me_signout">লগ আউট</string>
+
+    <!-- Notifications -->
+    <string name="notif_title">নোটিফিকেশন</string>
+    <string name="notif_empty_title">এখনো কিছু নেই</string>
+    <string name="notif_empty_body">অনুমোদনের সিদ্ধান্ত, বন্ধুর অনুরোধ, বার্তা ও ম্যাচের ফল এখানে দেখা যাবে।</string>
+    <string name="notif_mark_all">সব পড়া হয়েছে</string>
+    <string name="notif_everything_read">সব পড়া হয়ে গেছে</string>
+
+    <!-- Settings -->
+    <string name="settings_title">সেটিংস ও গোপনীয়তা</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="settings_language_note">শুধু স্ক্রিনের ভাষা। প্রশ্ন তোমার মাধ্যম অনুযায়ী হবে।</string>
+    <string name="settings_dark">ডার্ক মোড</string>
+    <string name="settings_online">আমি অনলাইনে আছি দেখাও</string>
+    <string name="settings_online_note">বন্ধুরা তোমার অবস্থা দেখতে পাবে</string>
+    <string name="settings_lock">লক স্ক্রিনে বার্তার লেখা দেখাও</string>
+    <string name="settings_lock_note">ডিফল্টে বন্ধ · শুধু \u201cনতুন বার্তা\u201d দেখাবে</string>
+    <string name="settings_quiet">নীরব সময়</string>
+    <string name="settings_quiet_note">রাত ১০টা – সকাল ৭টা রিমাইন্ডার বন্ধ</string>
+    <string name="settings_privacy">গোপনীয়তার প্রতিশ্রুতি</string>
+    <string name="settings_privacy_body">নিরাপত্তার জন্য প্রতিটি গ্রুপে একজন অ্যাডমিন নীরবে থাকেন। কেউ অভিযোগ না করলে এক-এক বার্তা গোপন থাকে।</string>
+    <string name="settings_blocked">ব্লক করা অ্যাকাউন্ট</string>
+    <string name="settings_blocked_empty">তুমি কাউকে ব্লক করোনি।</string>
+    <string name="settings_saved">সংরক্ষিত</string>
+    <string name="settings_save_failed">সংরক্ষণ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।</string>
+
+    <!-- Premium -->
+    <string name="premium_title">প্রিমিয়াম</string>
+    <string name="premium_off">চালু নেই</string>
+    <string name="premium_off_note">অ্যাডমিন তোমার শ্রেণির ভিডিও পাঠ চালু করতে পারেন।</string>
+    <string name="premium_on">চালু · শ্রেণির ভিডিও খোলা</string>
+    <string name="premium_request">প্রিমিয়াম চাও</string>
+    <string name="premium_note">প্রিমিয়ামে শুধু তোমার নিজের শ্রেণির ভিডিও পাঠ থাকে। বাকি সব বিনামূল্যে।</string>
+
+    <!-- Home -->
+    <string name="home_xp_pill">%1$s XP</string>
+    <string name="home_student">শিক্ষার্থী</string>
+    <string name="home_badge">শিক্ষা · এনসিটিবি %1$d শ্রেণি</string>
+    <string name="home_streak">%1$d দিনের ধারা</string>
+    <string name="home_headline">একটু অনুশীলন।\nপ্রতিদিনই।</string>
+    <string name="home_progress">আজ %1$d / %2$d প্রশ্ন সম্পন্ন</string>
+    <string name="home_load_failed">ড্যাশবোর্ড লোড হয়নি</string>
+    <string name="home_quick_practice">দ্রুত অনুশীলন</string>
+    <string name="home_quick_practice_sub">মিশ্র প্রশ্ন · ২ মিনিট</string>
+    <string name="home_revision">রিভিশন</string>
+    <string name="home_revision_due">%1$dটি কার্ড বাকি</string>
+    <string name="home_revision_none">কিছু বাকি নেই</string>
+    <string name="home_model_test">মডেল টেস্ট</string>
+    <string name="home_model_test_sub">সময়সীমা · সার্ভারে মূল্যায়ন</string>
+    <string name="home_question_bank">প্রশ্নভাণ্ডার</string>
+    <string name="home_question_bank_sub">%1$dটি বিষয়</string>
+    <string name="home_continue">পড়া চালিয়ে যাও</string>
+    <string name="home_see_all">সব দেখো</string>
+    <string name="home_no_subjects">প্রশ্নভাণ্ডার চালু হলে বিষয়গুলো এখানে দেখা যাবে।</string>
+    <string name="home_chapters">%1$d অধ্যায় · %2$s</string>
+    <string name="home_pickup">যেখানে থেমেছিলে সেখান থেকেই</string>
+    <string name="home_resume">চালিয়ে যাও</string>
+    <string name="home_open_chapter">অধ্যায় খোলো</string>
+    <string name="home_creative">সৃজনশীল প্রশ্ন</string>
+    <string name="home_admin">অ্যাডমিন প্যানেল</string>
+    <string name="home_admin_sub">শিক্ষার্থী অনুমোদন · প্রশ্ন · সৃজনশীল ভাণ্ডার</string>
+    <string name="home_open">খোলো</string>
+    <string name="home_loading">বিষয় লোড হচ্ছে…</string>
+    <string name="home_greeting_morning">শুভ সকাল</string>
+    <string name="home_greeting_afternoon">শুভ অপরাহ্ন</string>
+    <string name="home_greeting_evening">শুভ সন্ধ্যা</string>
+    <string name="home_ago_now">এইমাত্র</string>
+    <string name="home_ago_min">%1$d মিনিট আগে</string>
+    <string name="home_ago_hour">%1$d ঘণ্টা আগে</string>
+
+    <!-- Friends -->
+    <string name="friends_search_placeholder">ইউজারনেম বা নাম দিয়ে খোঁজো</string>
+    <string name="friends_search_hint">সহপাঠী খুঁজতে অন্তত ২টি অক্ষর লেখো।</string>
+    <string name="friends_searching">খোঁজা হচ্ছে…</string>
+    <string name="friends_search_empty">কোনো শিক্ষার্থী পাওয়া যায়নি।</string>
+    <string name="friends_add">যোগ করো</string>
+    <string name="friends_requested">অনুরোধ পাঠানো</string>
+    <string name="friends_accept">গ্রহণ</string>
+    <string name="friends_decline">প্রত্যাখ্যান</string>
+    <string name="friends_cancel">বাতিল</string>
+    <string name="friends_is_friend">বন্ধু</string>
+    <string name="friends_requests">বন্ধুর অনুরোধ</string>
+    <string name="friends_pending">উত্তরের অপেক্ষায়</string>
+    <string name="friends_your_friends">তোমার বন্ধুরা</string>
+    <string name="friends_block">ব্লক</string>
+    <string name="friends_blocked">ব্লক করা</string>
+    <string name="friends_unblock">আনব্লক</string>
+    <string name="friends_class">%1$d শ্রেণি</string>
+    <string name="friends_failed">সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।</string>
+    <string name="friends_notice_sent">অনুরোধ পাঠানো হয়েছে</string>
+    <string name="friends_notice_accepted">তোমরা এখন বন্ধু</string>
+    <string name="friends_notice_already_friends">তোমরা আগেই বন্ধু</string>
+    <string name="friends_notice_already_sent">অনুরোধ আগেই পাঠানো হয়েছে</string>
+
+    <!-- Common -->
+    <string name="common_loading">লোড হচ্ছে…</string>
+    <string name="common_retry">আবার চেষ্টা</string>
+    <string name="common_cancel">বাতিল</string>
+    <string name="common_close">বন্ধ</string>
+    <string name="common_soon">শীঘ্রই</string>
+
+    <!-- Chat -->
+    <string name="ranks_failed">র‍্যাংক লোড করা যায়নি।</string>
+    <string name="chats_failed">বন্ধুদের তালিকা লোড করা যায়নি।</string>
+    <string name="friends_retry">আবার চেষ্টা করো</string>
+    <string name="chats_pick">মেসেজ করতে একজন বন্ধু বেছে নাও</string>
+    <string name="chat_open">মেসেজ</string>
+    <string name="chat_placeholder">একটি মেসেজ লেখো…</string>
+    <string name="chat_send">পাঠাও</string>
+    <string name="chat_attach_video">ভিডিও যুক্ত করো</string>
+    <string name="chat_uploading">আপলোড হচ্ছে…</string>
+    <string name="chat_refresh">রিফ্রেশ</string>
+    <string name="chat_video">ভিডিও</string>
+    <string name="chat_photo">ছবি</string>
+    <string name="chat_loading">মেসেজ লোড হচ্ছে…</string>
+    <string name="chat_empty_body">এখনো কোনো মেসেজ নেই। সালাম দিয়ে শুরু করো।</string>
+    <string name="chat_failed">এই চ্যাট লোড করা যায়নি: %1$s</string>
+    <string name="chat_video_too_big">ভিডিওটি ২৫ এমবির বেশি। ছোট একটি ভিডিও বেছে নাও।</string>
+    <string name="chat_video_unreadable">ফোন থেকে ভিডিওটি পড়া যায়নি।</string>
+
+    <!-- Chat attachments and permissions -->
+    <string name="perm_allow">অনুমতি দাও</string>
+    <string name="perm_not_now">এখন না</string>
+    <string name="perm_open_settings">Android সেটিংস খোলো</string>
+    <string name="chat_attach">ছবি বা ডকুমেন্ট যুক্ত করো</string>
+    <string name="chat_attach_title">কী পাঠাবে?</string>
+    <string name="chat_attach_photo">ছবি</string>
+    <string name="chat_attach_photo_note">Android ফটো পিকার দিয়ে একটি ছবি বেছে নাও</string>
+    <string name="chat_attach_doc">ডকুমেন্ট</string>
+    <string name="chat_attach_doc_note">একটি PDF বা ডকুমেন্ট বেছে নাও</string>
+    <string name="chat_audio">ভয়েস বার্তা</string>
+    <string name="chat_mic_title">ভয়েস বার্তা রেকর্ড করো</string>
+    <string name="chat_mic_body">ভয়েস বার্তা রেকর্ড ও পাঠাতে মাইক্রোফোন ব্যবহারের অনুমতি দাও।</string>
+    <string name="chat_mic_denied_title">মাইক্রোফোন বন্ধ আছে</string>
+    <string name="chat_mic_denied_body">মাইক্রোফোন ছাড়া রেকর্ড করা যাবে না। Android সেটিংসে এটি চালু করো। লেখা চ্যাট আগের মতোই চলবে।</string>
+    <string name="chat_mic_denied_soft">মাইক্রোফোনের অনুমতি নেই। লেখা ও ফাইল পাঠানো যাবে।</string>
+    <string name="chat_mic_missing">এই ফোনে মাইক্রোফোন নেই।</string>
+    <string name="chat_record_failed">রেকর্ড হয়নি। অন্য কোনো অ্যাপ মাইক্রোফোন ব্যবহার করছে কি না দেখো।</string>
+    <string name="chat_recording">রেকর্ড হচ্ছে</string>
+    <string name="chat_stop">পাঠাও</string>
+    <string name="chat_cancel_recording">বাতিল</string>
+    <string name="chat_file_too_big">ফাইলটি ২৫ MB-এর বেশি। ছোট একটি বেছে নাও।</string>
+    <string name="chat_file_unreadable">ফোন থেকে ফাইলটি পড়া গেল না।</string>
+    <string name="chat_download">ডাউনলোড</string>
+    <string name="chat_today">আজ, %1$s</string>
+    <string name="chat_sending">পাঠানো হচ্ছে…</string>
+
+    <!-- Privacy &amp; permissions -->
+    <string name="settings_perm_title">গোপনীয়তা ও অনুমতি</string>
+    <string name="settings_perm_note">শিখ্যা তোমার হয়ে Android সেটিংস বদলাতে পারে না। এই বোতামগুলো ফোনের সেটিংস খোলে।</string>
+    <string name="settings_perm_mic">মাইক্রোফোন</string>
+    <string name="settings_perm_mic_note">শুধু ভয়েস বার্তা রেকর্ড করার সময় ব্যবহার হয়।</string>
+    <string name="settings_perm_notif">নোটিফিকেশন</string>
+    <string name="settings_perm_notif_note">নতুন বার্তা, পরীক্ষার রিমাইন্ডার ও ঘোষণা।</string>
+    <string name="settings_perm_photo">প্রোফাইল ছবির অনুমতি</string>
+    <string name="settings_perm_photo_note">ছবি বেছে নেওয়ার সময়েই চাওয়া হয়। শিখ্যা Android ফটো পিকার ব্যবহার করে।</string>
+    <string name="settings_perm_docs">ডকুমেন্টের অনুমতি</string>
+    <string name="settings_perm_docs_note">ফাইল বেছে নেওয়ার সময়েই চাওয়া হয়। শিখ্যা Android ফাইল পিকার ব্যবহার করে।</string>
+    <string name="settings_perm_granted">অনুমতি আছে</string>
+    <string name="settings_perm_not_granted">অনুমতি নেই</string>
+    <string name="settings_perm_enabled">চালু</string>
+    <string name="settings_perm_disabled">বন্ধ</string>
+    <string name="settings_perm_when_needed">দরকার হলে চাওয়া হয়</string>
+    <string name="settings_perm_turn_on">চালু করো</string>
+    <string name="settings_perm_open">সেটিংস খোলো</string>
+    <string name="notif_explain_title">নোটিফিকেশন চালু করো</string>
+    <string name="notif_explain_body">নতুন বার্তা, পরীক্ষার রিমাইন্ডার ও ঘোষণার জন্য নোটিফিকেশন দাও। এগুলো ছাড়াও শিখ্যা ব্যবহার করা যাবে।</string>
+    <string name="notif_denied_title">নোটিফিকেশন বন্ধ</string>
+    <string name="notif_denied_body">Android সেটিংসে নোটিফিকেশন চালু করতে পারো। না করলেও অ্যাপ চলবে।</string>
+</resources>
